@@ -71,5 +71,8 @@ if _DIST.exists():
 
     @app.get("/{full_path:path}")
     def _spa(full_path: str):
+        if full_path.startswith("api/"):        # an unknown API route is a 404, never the app shell
+            from fastapi import HTTPException
+            raise HTTPException(status_code=404, detail="not found")
         f = _DIST / full_path
         return _FR(f) if full_path and f.is_file() else _FR(_DIST / "index.html")
