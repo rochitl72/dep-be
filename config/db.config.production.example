@@ -1,0 +1,9 @@
+# ===== PRODUCTION SERVER TEMPLATE (server team) =====
+# cp config/db.config.production.example config/db.config.local ; fill every CHANGE_ME ; then: bash database/load.sh <admin_url> '<db password>'
+# Passwords in the URL must be URL-encoded (@ -> %40, : -> %3A, / -> %2F, # -> %23). Real env vars override this file.
+
+DATABASE_URL=postgresql://CHANGE_ME_USER:CHANGE_ME_PASSWORD@CHANGE_ME_DB_HOST:5432/data_audit_portal
+# Long random string (>= 32 chars). Tokens are invalid if this changes.
+GOV_PORTAL_JWT_SECRET=CHANGE_ME_LONG_RANDOM
+# The portal's public origin(s), comma separated. Never leave "*" in production.
+GOV_PORTAL_CORS_ORIGINS=https://CHANGE_ME_PORTAL_HOST
