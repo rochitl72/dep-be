@@ -14,5 +14,5 @@ Tables are created and seeded (review queue + demo accounts, password `ChangeMe1
 **Server team:** `cp config/db.config.production.example config/db.config.local`, fill the `CHANGE_ME` values (DB URL, JWT secret, allowed origin), run `database/load.sh`.
 Dump: `database/dump/schema.sql` (committed); refresh with `DB_URL=... [WITH_DATA=1] bash database/dump.sh`.
 
-## Deploy
-`Dockerfile` (uvicorn 8004) · `deploy/dep-be.service` (systemd) · `.github/workflows/ci.yml`.
+## CI
+`.github/workflows/ci.yml` compiles and tests on every push. Deployment is handled by the server team.
